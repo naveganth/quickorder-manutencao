@@ -1,0 +1,12 @@
+{
+  "name": "quickorder",
+  "version": "1.0.0",
+  "description": "Modulo de pedidos da QuickOrder",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
