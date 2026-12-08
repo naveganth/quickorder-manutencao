@@ -1,6 +1,10 @@
+import { validarPedido } from './validacao.js';
+
 const pedidos = [];
 
 export function criarPedido(cliente, tipoCliente, itens, cupom, expresso) {
+  validarPedido(cliente, tipoCliente, itens);
+
   let total = 0;
   for (let i = 0; i < itens.length; i++) {
     total = total + itens[i].preco * itens[i].quantidade;
