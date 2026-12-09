@@ -1,27 +1,41 @@
 import { validarPedido } from './validacao.js';
+import { calcularDesconto } from './desconto.js';
+import { calcularFrete } from './frete.js';
+import { salvarPedido, listarPedidos, limparPedidos } from './repositorio.js';
 
-const pedidos = [];
+export { listarPedidos, limparPedidos };
 
 export function criarPedido(cliente, tipoCliente, itens, cupom, expresso) {
   validarPedido(cliente, tipoCliente, itens);
 
-  let total = 0;
-  for (let i = 0; i < itens.length; i++) {
-    total = total + itens[i].preco * itens[i].quantidade;
+  let subtotal = 0;
+  for (const item of itens) {
+    subtotal = subtotal + item.preco * item.quantidade;
   }
-  // Os descontos nao acumulam: vale sempre o maior.
-  let desconto = 0;
-  if (tipoCliente === 'premium') desconto = 0.10;
-  if (cupom === 'BLACK20' && 0.20 > desconto) desconto = 0.20;
-  total = total - total * desconto;
-  if (expresso) total = total + 25;
-  else total = total + 10;
 
-  const pedido = { cliente, tipoCliente, itens, cupom,
-    expresso, total: Number(total.toFixed(2)) };
-  pedidos.push(pedido);
-  return { sucesso: true, total: pedido.total };
+  const desconto = subtotal * calcularDesconto(tipoCliente, cupom);
+  const frete = calcularFrete(expresso);
+  const total = subtotal - desconto + frete;
+
+  const pedido = {
+    cliente,
+    tipoCliente,
+    itens,
+    cupom,
+    expresso,
+    subtotal: Number(subtotal.toFixed(2)),
+    desconto: Number(desconto.toFixed(2)),
+    frete,
+    total: Number(total.toFixed(2))
+  };
+
+  salvarPedido(pedido);
+
+  return {
+    sucesso: true,
+    subtotal: pedido.subtotal,
+    desconto: pedido.desconto,
+    frete: pedido.frete,
+    total: pedido.total
+  };
 }
-
-export function listarPedidos() { return pedidos; }
-export function limparPedidos() { pedidos.length = 0; }

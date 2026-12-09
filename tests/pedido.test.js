@@ -13,6 +13,9 @@ describe('criarPedido', () => {
     ], null, false);
 
     expect(resultado.sucesso).toBe(true);
+    expect(resultado.subtotal).toBe(35);
+    expect(resultado.desconto).toBe(0);
+    expect(resultado.frete).toBe(10);
     expect(resultado.total).toBe(45);
   });
 
@@ -21,6 +24,7 @@ describe('criarPedido', () => {
       { preco: 100, quantidade: 1 }
     ], null, false);
 
+    expect(resultado.desconto).toBe(10);
     expect(resultado.total).toBe(100);
   });
 
@@ -29,6 +33,7 @@ describe('criarPedido', () => {
       { preco: 100, quantidade: 1 }
     ], null, true);
 
+    expect(resultado.frete).toBe(25);
     expect(resultado.total).toBe(125);
   });
 
@@ -37,6 +42,7 @@ describe('criarPedido', () => {
       { preco: 100, quantidade: 1 }
     ], 'BLACK20', false);
 
+    expect(resultado.desconto).toBe(20);
     expect(resultado.total).toBe(90);
   });
 
@@ -45,6 +51,7 @@ describe('criarPedido', () => {
       { preco: 100, quantidade: 1 }
     ], 'BLACK20', false);
 
+    expect(resultado.desconto).toBe(20);
     expect(resultado.total).toBe(90);
   });
 
