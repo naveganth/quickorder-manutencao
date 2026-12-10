@@ -111,4 +111,12 @@ describe('criarPedido', () => {
 
     expect(listarPedidos()).toHaveLength(0);
   });
+
+  it('nao deixa a lista de pedidos ser alterada por fora', () => {
+    criarPedido('Ana', 'comum', [{ preco: 10, quantidade: 1 }], null, false);
+
+    listarPedidos().push({ cliente: 'Fake' });
+
+    expect(listarPedidos()).toHaveLength(1);
+  });
 });

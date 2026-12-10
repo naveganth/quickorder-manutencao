@@ -5,7 +5,7 @@ export function salvarPedido(pedido) {
 }
 
 export function listarPedidos() {
-  return pedidos;
+  return [...pedidos];
 }
 
 export function limparPedidos() {
