@@ -37,6 +37,7 @@ tests/
 docs/
   enunciado.pdf              # proposta da atividade
   RELATORIO.md               # relatorio da manutencao
+  Relatorio_QuickOrder.pdf   # versao em PDF do relatorio
   evidencias/                # saidas dos testes antes e depois
 ```
 
